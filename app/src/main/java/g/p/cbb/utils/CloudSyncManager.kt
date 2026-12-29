@@ -48,7 +48,7 @@ class CloudSyncManager @Inject constructor(
                 request.headers.authorization = "Bearer $token"
             }
         } else {
-            GoogleAccountCredential.usingOAuth2(context, listOf(SheetsScopes.SPREADSHEETS, DriveScopes.DRIVE)).apply {
+            GoogleAccountCredential.usingOAuth2(context, listOf(SheetsScopes.SPREADSHEETS, DriveScopes.DRIVE_FILE)).apply {
                 val targetEmail = email.trim()
                 val account = findSystemAccount(targetEmail)
                 if (account != null) selectedAccount = account else selectedAccountName = targetEmail
@@ -66,7 +66,7 @@ class CloudSyncManager @Inject constructor(
                 request.headers.authorization = "Bearer $token"
             }
         } else {
-            GoogleAccountCredential.usingOAuth2(context, listOf(SheetsScopes.SPREADSHEETS, DriveScopes.DRIVE)).apply {
+            GoogleAccountCredential.usingOAuth2(context, listOf(SheetsScopes.SPREADSHEETS, DriveScopes.DRIVE_FILE)).apply {
                 val targetEmail = email.trim()
                 val account = findSystemAccount(targetEmail)
                 if (account != null) selectedAccount = account else selectedAccountName = targetEmail
